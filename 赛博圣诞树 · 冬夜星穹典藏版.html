@@ -3,16 +3,16 @@
   赛博圣诞树 · 冬夜星穹典藏工坊版
   特性一览：
   1) 两万余颗发光粒子冷杉、8.2 圈断续星尘螺旋光带、柔和内芯体积光、树根粒子星海与湖面倒影；
-  2) 极光柔光帘幕、深空闪烁星点、偶发流星、远景冰山剪影与薄雾水岸；
+  2) 极光、深空星点、冰山与湖面倒影；七套主题各有配色对应的星轨、全息刻度、透视网格与螺旋流光；
   3) 精雕六瓣雪花挂件、带金属帽环的玻璃彩球、开盖溢光礼盒、拍立得照片挂件；
   4) 完整入场时间轴（星落湖面 → 螺旋星笔尖绘树 → 树顶星绽放 → 标题与行书祝福淡入）；
   5) 七套冬夜配色、光影工坊、冬夜来信（支持自定义图与 PNG 导出）、鎏金时计密盒（按句落盒弹愿望卡）、冬日声场（Web Audio 合成曲 + 本地音乐）、开场礼盒逐帧编辑器、一键打包离线分享 HTML；
-  6) 零第三方依赖、自适应两级画质降档、无毛玻璃掉帧开销、桌面与手机端全适配。
+  6) 单 HTML 可离线运行、自适应画质，兼容桌面与手机屏幕。
 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>赛博圣诞树 · 冬夜星穹典藏版</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Great+Vibes&amp;family=Ma+Shan+Zheng&amp;family=Zhi+Mang+Xing&amp;display=swap" media="print" onload="this.media='all'">
 <style>
@@ -718,9 +718,110 @@ body.viewonly .codecol{display:none!important}
   .title h1{font-size:24px}
   .title p{display:none}
 }
+
+/* 观赏界面：标题、画布主体与操作区各有独立空间。 */
+.title{
+  top:22%;left:clamp(26px,5.4vw,100px);max-width:40vw;opacity:0;
+}
+.title.reveal{opacity:1}
+.title .ed{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  color:var(--accent);font:600 11px/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.20em;
+}
+.title .ed::before{content:"";width:20px;height:1px;background:currentColor;box-shadow:0 0 12px var(--accent)}
+.title h1{
+  font:400 clamp(54px,6.7vw,108px)/.91 Georgia,"Times New Roman",serif;
+  letter-spacing:-.062em;text-shadow:0 2px 20px #000a;
+}
+.title h1 span{display:block}
+.title h1 span:first-child{font-style:italic}
+.title p{
+  display:block;margin-top:22px;color:#b8ccdb;font-size:11px;letter-spacing:.24em;
+}
+body[data-theme] .title h1{text-shadow:0 2px 20px #000a,0 0 45px var(--accent-glow)}
+.codecol{top:auto;bottom:128px;left:clamp(26px,5.4vw,100px);max-width:24vw}
+body:not(.show-code) .codecol{opacity:0}
+body.viewonly.cyber-look .codecol{display:none!important}
+.greet{left:50%;right:auto;width:min(100%,580px);bottom:119px;transform:translate(-50%,12px)}
+.greet.reveal{transform:translateX(-50%)}
+.greet[style*="position"]{transform:none}
+.greet .cn{font-size:clamp(27px,3.15vw,51px);letter-spacing:.14em}
+.greet .ln{width:76px;opacity:.45}
+.hint{bottom:214px;color:#b6cfdf;letter-spacing:.10em}
+.tools{
+  top:max(22px,env(safe-area-inset-top));right:clamp(16px,3.15vw,56px);
+  flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:4px;padding:5px;
+  border:1px solid #87caff27;border-radius:12px;background:#050c16e8;
+}
+.tools button,.tools button.primary{
+  min-height:33px;padding:6px 11px;border:1px solid transparent;border-radius:7px;
+  background:transparent;color:#c3d5e2;box-shadow:none;
+}
+.tools button.primary{background:#94daff13;color:#edfaff}
+.tools button:hover,.tools button[aria-pressed="true"]{
+  border-color:#96d6ff55;background:#89d7ff16;color:#fff;transform:none;box-shadow:none;
+}
+body.clean-ui .tools button:not(#cleanUiBtn){display:none}
+body.clean-ui .dock,body.intro .dock,body.intro .tools{visibility:hidden}
+.dock{
+  bottom:max(17px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);
+  gap:0;border:1px solid #89c9ff35;border-radius:13px;background:#050c17f2;
+  box-shadow:0 18px 55px #0009,inset 0 1px #c8ecff10;
+}
+.dock-row{
+  width:100%;min-width:0;padding:5px;gap:3px;flex-wrap:nowrap;touch-action:pan-x;
+}
+.dock-row + .dock-row{border-top:1px solid #95ccf527}
+.dock .chip,.dock .chip.action{
+  flex:none;min-height:33px;padding:6px 11px;border:1px solid transparent;border-radius:7px;
+  background:transparent;box-shadow:none;color:#b9cddd;font-size:12px;
+}
+.dock .chip:hover,.dock .chip:focus-visible{
+  border-color:#8bd5ff49;background:#86cfff15;color:#fff;transform:none;box-shadow:none;
+}
+.dock .chip:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+.dock .chip.active,.dock .chip.primary{
+  border-color:var(--accent-soft);background:#6ed9ff17;color:#f4fcff;box-shadow:none;
+}
+.dock .chip.active{color:var(--accent)}
+.dock .chip .dot{width:5px;height:5px}
+@media (min-width:901px) and (max-height:730px){
+  .title{top:20%}
+  .greet{bottom:116px}
+  .greet .cn{font-size:clamp(25px,3vw,39px)}
+}
+@media (max-width:900px){
+  .title{top:22px;left:20px}
+  .title .ed{margin-bottom:9px;font-size:9px}
+  .title h1{font-size:clamp(32px,5.6vw,56px)}
+  .title p{margin-top:10px;font-size:10px}
+  .dock-row{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:4px}
+  .dock-row::-webkit-scrollbar{display:none}
+}
+@media (max-width:680px){
+  .title{top:max(20px,env(safe-area-inset-top));left:16px;max-width:52vw}
+  .title .ed{gap:6px;letter-spacing:.10em}
+  .title .ed::before{width:12px}
+  .title h1{font-size:clamp(25px,8.4vw,46px)}
+  .tools{top:max(15px,env(safe-area-inset-top));right:13px;max-width:min(44vw,168px);gap:2px;padding:3px}
+  .tools button,.tools button.primary{min-height:31px;padding:4px 6px;font-size:10px}
+  .dock{width:calc(100vw - 22px);max-width:none;bottom:max(10px,env(safe-area-inset-bottom))}
+  .dock .chip,.dock .chip.action{min-height:34px;padding-inline:9px}
+  .greet{bottom:110px}
+  .hint{bottom:192px}
+}
+@media (max-height:480px){
+  .title p,.hint{display:none}
+  .greet{bottom:103px}
+  .greet .cn{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .title,.title h1,.title p,.greet,.dock,.tools{transition:none}
+  .gate-hint{animation:none}
+}
 </style>
 </head>
-<body class="intro" data-theme="aurora">
+<body class="intro" data-theme="cyber">
 <canvas aria-hidden="true"></canvas>
 <div class="hint" id="hint"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -729,14 +830,14 @@ body.viewonly .codecol{display:none!important}
   <button id="replayBtn" type="button" class="primary">重播入场</button>
   <button id="bareReplayBtn" type="button" title="重播入场并只显示背景与圣诞树，隐藏全部按钮与文字（双击画面或按 Esc 退出）">纯景重播</button>
   <button id="toggleBtn" type="button">暂停动画</button>
-  <button id="codeBtn" type="button">代码雨：关</button>
+  <button id="codeBtn" type="button" aria-pressed="false">代码雨：关</button>
   <button id="cleanUiBtn" type="button">纯净视图</button>
 </div>
 
 <div class="title">
-  <div class="ed">NIGHT EDITION · 2026</div>
-  <h1>Merry Christmas</h1>
-  <p>冬夜星穹 · 极光秘境</p>
+  <div class="ed">赛博粒子圣诞树</div>
+  <h1><span>Merry</span> <span>Christmas</span></h1>
+  <p>冬夜星穹 · 赛博冷杉</p>
 </div>
 
 <div class="greet" id="greet">
@@ -786,13 +887,13 @@ function lakeMirror(ctx) {
 
 <div class="dock" id="dock">
   <div class="dock-row" id="themeRow">
-    <button class="chip active" type="button" data-theme="aurora"><i class="dot" style="background:#7fdcff;box-shadow:0 0 8px #7fdcff"></i>极光秘境</button>
+    <button class="chip active" type="button" data-theme="cyber"><i class="dot" style="background:#7fe8ff;box-shadow:0 0 8px #7fe8ff"></i>赛博冷杉</button>
+    <button class="chip" type="button" data-theme="aurora"><i class="dot" style="background:#7fdcff;box-shadow:0 0 8px #7fdcff"></i>极光秘境</button>
     <button class="chip" type="button" data-theme="neon"><i class="dot" style="background:#ff8ae8;box-shadow:0 0 8px #ff5ad0"></i>赛博霓虹</button>
     <button class="chip" type="button" data-theme="gold"><i class="dot" style="background:#ffc766;box-shadow:0 0 8px #ffb14a"></i>熔金圣殿</button>
     <button class="chip" type="button" data-theme="snow"><i class="dot" style="background:#e6f7ff;box-shadow:0 0 8px #bce6ff"></i>雪月星穹</button>
     <button class="chip" type="button" data-theme="flow"><i class="dot" style="background:linear-gradient(90deg,#ff8ae8,#7dffd8,#c9a6ff);box-shadow:0 0 8px #c9a6ff"></i>五色流光</button>
     <button class="chip" type="button" data-theme="pine"><i class="dot" style="background:#63e58b;box-shadow:0 0 8px #63e58b"></i>绿松圣诞</button>
-    <button class="chip" type="button" data-theme="cyber"><i class="dot" style="background:#7fe8ff;box-shadow:0 0 8px #7fe8ff"></i>赛博冷杉</button>
   </div>
   <div class="dock-row">
     <button class="chip action" type="button" id="photoOpenBtn">＋ 照片挂件</button>
@@ -1122,6 +1223,7 @@ function showToast(msg, dur) {
 
 const posterMode = searchParams.get('poster') === '1';
 const stillMode = searchParams.get('still') === '1';
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const capN = parseInt(searchParams.get('n'), 10);
 const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
 const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
@@ -1211,6 +1313,7 @@ const THEMES = {
   aurora: {
     name: '极光秘境', sub: '冬夜星穹 · 极光秘境',
     c: ['#dff4ff', '#9fd8ff', '#55dcff'],
+    projection: ['#75dcff', '#82ffc2'],
     ring: '70,205,255', core: '158,242,255',
     bg: ['#0a2036', '#061426', '#030b17', '#02060e', '#010205'],
     aurora: ['90,255,170', '255,70,200', '130,90,255', '70,220,255']
@@ -1218,6 +1321,7 @@ const THEMES = {
   neon: {
     name: '赛博霓虹', sub: '冬夜星穹 · 赛博霓虹',
     c: ['#ffd9ff', '#ff86ea', '#a45cff'],
+    projection: ['#ff82e7', '#b0a2ff'],
     ring: '255,110,235', core: '255,190,250',
     bg: ['#230a2e', '#150620', '#0a0312', '#05020a', '#020105'],
     aurora: ['255,70,200', '120,90,255']
@@ -1225,6 +1329,7 @@ const THEMES = {
   gold: {
     name: '熔金圣殿', sub: '冬夜星穹 · 熔金圣殿',
     c: ['#fff4d8', '#ffd27a', '#ff9a33'],
+    projection: ['#ffbf69', '#ffe6ac'],
     ring: '255,200,110', core: '255,244,210',
     bg: ['#2a1607', '#1a0e05', '#0d0603', '#070302', '#030101'],
     aurora: ['255,170,60', '255,220,140']
@@ -1232,6 +1337,7 @@ const THEMES = {
   snow: {
     name: '雪月星穹', sub: '冬夜星穹 · 雪月星穹',
     c: ['#f2fbff', '#d6ecff', '#a9c9e6'],
+    projection: ['#b4e8ff', '#e9e5ff'],
     ring: '205,235,255', core: '248,253,255',
     bg: ['#0c2233', '#081826', '#04101b', '#02080f', '#010307'],
     aurora: ['160,220,255', '220,245,255']
@@ -1239,6 +1345,7 @@ const THEMES = {
   flow: {
     name: '五色流光', sub: '冬夜星穹 · 五色流光',
     c: ['#9fffe6', '#ff9de0', '#9d8cff'],
+    projection: ['#8df9df', '#ff99dd'],
     ring: null, core: '245,240,255', rainbow: true,
     bg: ['#1a0b2a', '#10061c', '#080310', '#04020a', '#010104'],
     aurora: ['255,80,200', '70,240,220']
@@ -1246,21 +1353,23 @@ const THEMES = {
   pine: {
     name: '绿松圣诞', sub: '松林绿意 · 暖金灯火',
     c: ['#effff2', '#a8f0b8', '#38c86e'],
+    projection: ['#83ecad', '#ffd48f'],
     ring: '120,240,160', core: '225,255,232',
     bg: ['#0a2117', '#071a12', '#04110c', '#020a07', '#010403'],
     aurora: ['70,230,150', '190,255,210']
   },
   cyber: {
-    name: '赛博冷杉', sub: '深海军蓝 · 冰蓝粒子冷杉',
-    c: ['#f0feff', '#b9f2ff', '#55e0ff'],
-    ring: '95,230,255', core: '225,255,255',
-    bg: ['#081a2e', '#051224', '#030b18', '#02060f', '#010205'],
-    aurora: ['36,110,160', '70,210,255'],
-    cyber: true
+    name: '赛博冷杉', sub: '冬夜星穹 · 赛博冷杉',
+    c: ['#e6fcff', '#62caff', '#2fa5e5'],
+    projection: ['#7adfff', '#ffcf91'],
+    ring: '91,219,255', core: '226,251,255',
+    bg: ['#102c41', '#081825', '#040d1a', '#02060e', '#010309'],
+    aurora: ['36,124,186', '75,209,225', '101,103,207']
   }
 };
-let currentKey = 'aurora';
-let currentTheme = THEMES.aurora;
+const DEFAULT_THEME = 'cyber';
+let currentKey = DEFAULT_THEME;
+let currentTheme = THEMES[DEFAULT_THEME];
 
 const GREET_FONTS = {
   zhi: '"Zhi Mang Xing","Ma Shan Zheng","STXingkai","KaiTi",cursive',
@@ -1468,13 +1577,12 @@ function resize() {
   canvas.width = Math.round(W * d);
   canvas.height = Math.round(H * d);
   ctx.setTransform(d, 0, 0, d, 0, 0);
-  center = W / 2;
-
   const narrow = W <= 680;
+  center = W / 2;
   treeTop = narrow ? Math.max(146, H * .182) : Math.max(44, H * .072);
-  treeH = Math.min(H * (narrow ? .56 : .605), W * 1.05) * heightFactor;
-  treeH = Math.max(H * .40, treeH);
-  treeH = Math.min(treeH, H * .86 - treeTop);
+  if (H <= 520) treeTop = narrow ? Math.min(146, H * .24) : H * .12;
+  treeH = Math.min(H * (narrow ? .53 : .618), W * 1.05) * heightFactor;
+  treeH = Math.max(16, Math.min(Math.max(H * .31, treeH), H - treeTop - (H <= 480 ? 134 : 180)));
   scale = treeH;
   const shape = TREE_SHAPES[treeShape] || TREE_SHAPES.classic;
   scaleX = treeH * (narrow ? 1.55 : 1.82) * shape.w;
@@ -1649,6 +1757,103 @@ function buildBg() {
   vig.addColorStop(1, 'rgba(0,2,8,.46)');
   g.fillStyle = vig;
   g.fillRect(0, 0, W, H);
+
+  drawOrbitalBackdrop(g);
+}
+
+function drawOrbitalBackdrop(g) {
+  const [accent] = currentTheme.projection;
+  const y = treeTop + treeH * .48;
+  const r = Math.min(treeH * .64, W * .44);
+  const bloom = g.createRadialGradient(center, y, r * .14, center, y, r * 1.55);
+  bloom.addColorStop(0, hexA(accent, .095));
+  bloom.addColorStop(.65, hexA(accent, .037));
+  bloom.addColorStop(1, hexA(accent, 0));
+  g.fillStyle = bloom;
+  g.fillRect(0, 0, W, H);
+
+  g.lineWidth = 1;
+  g.strokeStyle = hexA(accent, .19);
+  g.beginPath();
+  g.arc(center, y, r, Math.PI * 1.10, Math.PI * 1.44);
+  g.moveTo(center + r * .91 * Math.cos(-1.40), y + r * .91 * Math.sin(-1.40));
+  g.arc(center, y, r * .91, -1.40, 1.06);
+  g.moveTo(center + r * Math.cos(.52), y + r * Math.sin(.52));
+  g.arc(center, y, r, .52, 1.54);
+  g.stroke();
+
+  g.strokeStyle = hexA(accent, .24);
+  g.beginPath();
+  for (let i = 0; i < 32; i++) {
+    const a = -.91 + i * .045;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const inner = i % 4 === 0 ? r * 1.011 : r * 1.034;
+    g.moveTo(center + ca * inner, y + sa * inner);
+    g.lineTo(center + ca * r * 1.055, y + sa * r * 1.055);
+  }
+  g.stroke();
+  g.fillStyle = accent;
+  g.fillRect(center + r * .91 * Math.cos(-1.40) - 1, y + r * .91 * Math.sin(-1.40) - 1, 2, 2);
+  g.fillRect(center + r * Math.cos(.52) - 1, y + r * Math.sin(.52) - 1, 2, 2);
+}
+
+function drawProjectionField(visibility) {
+  const [accent, highlight] = currentTheme.projection;
+  const y = baseY + scale * .019;
+  const r = Math.min(scaleX * .43, W * .43);
+  const drift = reducedMotion.matches ? 0 : time * .38;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = visibility;
+
+  const grid = ctx.createLinearGradient(0, baseY - 1, 0, H);
+  grid.addColorStop(0, hexA(accent, .028));
+  grid.addColorStop(.28, hexA(accent, .107));
+  grid.addColorStop(1, hexA(accent, .02));
+  ctx.strokeStyle = grid;
+  ctx.beginPath();
+  for (let i = -18; i <= 18; i++) {
+    const offset = i * W * .106;
+    ctx.moveTo(center + offset * .095, baseY);
+    ctx.lineTo(center + offset, H);
+  }
+  for (let i = 1; i <= 11; i++) {
+    const yy = baseY + (H - baseY) * Math.pow(i / 11, 2.2);
+    ctx.moveTo(0, yy);
+    ctx.lineTo(W, yy);
+  }
+  ctx.stroke();
+
+  ctx.strokeStyle = hexA(accent, .32);
+  ctx.beginPath();
+  for (const ratio of [.72, .93, 1.16]) {
+    ctx.moveTo(center + r * ratio, y);
+    ctx.ellipse(center, y, r * ratio, r * ratio * .154, 0, 0, tau);
+  }
+  for (let i = 0; i < 64; i++) {
+    const a = i * tau / 64;
+    const x = Math.cos(a) * r, dy = Math.sin(a) * r * .154;
+    const inner = i % 8 === 0 ? 1.18 : 1.22;
+    ctx.moveTo(center + x * inner, y + dy * inner);
+    ctx.lineTo(center + x * 1.27, y + dy * 1.27);
+  }
+  ctx.stroke();
+
+  ctx.lineWidth = 1.6;
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2 + drift * (i % 2 ? .62 : -1);
+    const radius = r * (i % 2 ? .93 : 1.16);
+    ctx.strokeStyle = i === 1 ? highlight : accent;
+    ctx.globalAlpha = visibility * (.36 + Math.max(0, Math.sin(a)) * .47);
+    ctx.beginPath();
+    ctx.ellipse(center, y, radius, radius * .154, 0, a, a + .56);
+    ctx.stroke();
+    const x = center + Math.cos(a + .56) * radius;
+    const yy = y + Math.sin(a + .56) * radius * .154;
+    glowAt(i === 1 ? sprProjectionHighlight : sprIce, x, yy, 6, visibility * .75);
+  }
+  ctx.restore();
 }
 
 /* ================= 粒子冷杉树 ================= */
@@ -2443,6 +2648,7 @@ function drawAurora(envIn) {
 
 /* ================= 主题切换 ================= */
 const toneSpriteCache = {};
+let sprProjectionHighlight = sprGold;
 function applyTreeTone() {
   const tone = TREE_TONES[treeTone] || TREE_TONES.theme;
   if (!tone.c) {
@@ -2456,18 +2662,23 @@ function applyTreeTone() {
 }
 function applyThemeButtonState() {
   if (!themeRow) return;
-  themeRow.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === currentKey));
+  themeRow.querySelectorAll('[data-theme]').forEach(b => {
+    const active = b.dataset.theme === currentKey;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
 }
 function applyTheme(key, quiet) {
   const known = Object.prototype.hasOwnProperty.call(THEMES, key);
-  const t = known ? THEMES[key] : THEMES.aurora;
-  currentKey = known ? key : 'aurora';
+  currentKey = known ? key : DEFAULT_THEME;
+  const t = THEMES[currentKey];
   currentTheme = t;
   document.body.dataset.theme = currentKey;
   document.body.classList.toggle('cyber-look', currentKey === 'cyber');
   sprIce = makeCrispSprite(t.c[0]);
   sprBlue = makeCrispSprite(t.c[1]);
   sprCyan = makeCrispSprite(t.c[2]);
+  sprProjectionHighlight = makeCrispSprite(t.projection[1]);
   sprHaloIce = makeSoftHalo(t.c[0]);
   sprHaloBlue = makeSoftHalo(t.c[1]);
   sprHaloCyan = makeSoftHalo(t.c[2]);
@@ -2669,6 +2880,40 @@ function ribPt(t, rot) {
     ang, rad
   };
 }
+
+function drawRibbonSignals(rot, progress, intensity) {
+  const [accent, highlight] = currentTheme.projection;
+  const phase = reducedMotion.matches ? .48 : (time * .19) % 1;
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (let packet = 0; packet < 3; packet++) {
+    const head = (phase + packet / 3) % 1;
+    if (head > progress || head < .023) continue;
+    const tint = packet === 1 ? highlight : accent;
+    for (let i = 0; i < 16; i++) {
+      const t = head - i * .0024;
+      if (t <= 0) break;
+      const p = ribPt(t, rot);
+      if (p.d < -.18) continue;
+      const q = ribPt(t - .0014, rot);
+      const power = clamp01((p.d + .18) * 1.4) * (1 - i / 16) * intensity;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(q.x, q.y);
+      ctx.globalAlpha = power * .24;
+      ctx.strokeStyle = tint;
+      ctx.lineWidth = 5.5;
+      ctx.stroke();
+      ctx.globalAlpha = power * .88;
+      ctx.strokeStyle = i < 4 ? currentTheme.c[0] : tint;
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+      if (i === 0) glowAt(packet === 1 ? sprProjectionHighlight : sprIce, p.x, p.y, scale * .026, power);
+    }
+  }
+  ctx.restore();
+}
+
 function drawRibbon(rot, mirror) {
   const ia = introAge();
   const g = ribProgress(ia);
@@ -2753,6 +2998,7 @@ function drawRibbon(rot, mirror) {
     }
   }
   ctx.globalAlpha = 1;
+  if (fullA > .01) drawRibbonSignals(rot, gEnd, clamp01(fullA));
 
   /* 笔尖的会消散粒子彗尾 */
   if (g < .9995) {
@@ -3194,6 +3440,7 @@ function draw() {
     ctx.fillRect(center - wlW * .5, baseY - .6, wlW, 1.3);
     ctx.restore();
     drawParticleSea(wk);
+    drawProjectionField(wk);
   }
 
   const mr = hoverR();
@@ -3241,7 +3488,12 @@ function draw() {
       ctx.stroke();
     }
 
-    /* 树体发光粒子 */
+    /* 树体发光粒子；扫描包络只在低频经过树冠时抬高枝尖亮度。 */
+    const buildProgress = treeProgress(age);
+    const signalAge = time - lastSignalAt;
+    const signal = !reducedMotion.matches && buildProgress > .99;
+    const wave = signalAge < 1.15 ? 1 - signalAge / 1.15 : 1.21 - ((time * .29) % 1.42);
+    const wavePower = signalAge < 1.15 ? .58 : .30;
     for (let i = 0; i < N; i++) {
       const a = pAng[i] + rot;
       const rad = pRad[i];
@@ -3250,8 +3502,7 @@ function draw() {
       let y = treeTop + (pLvl[i] + pDy[i] + depth * rad * .11) * scale;
       let formK = 1, visK = 1;
       if (age < TREE_BUILD_END + .82) {
-        const rk = treeProgress(age);
-        visK = rk > .0001 ? clamp01((pLvl[i] - (1 - rk)) / .065) : 0;
+        visK = buildProgress > .0001 ? clamp01((pLvl[i] - (1 - buildProgress)) / .065) : 0;
         formK = visK;
         const sw = 1 - visK;
         const aSw = a + sw * .55;
@@ -3282,6 +3533,8 @@ function draw() {
       let alpha = ((.17 + tw * .33) * depthShade + (depth > 0 ? depth * .14 : 0) + boost * .32) * visK * lightLevel;
       if (age < 4.6) alpha *= .38 + .62 * clamp01((age - 1.2) / 3.2);
       if (pGlow[i]) alpha += .14 * visK * depthShade;
+      const scan = signal ? clamp01(1 - Math.abs(pLvl[i] - wave) * 12) : 0;
+      alpha += scan * scan * wavePower * depthShade;
       if (alpha > .98) alpha = .98;
       const R = Math.max(.90, pSiz[i] * (1.02 + depth * .16)) * (1 + boost * .35) * (.55 + .45 * formK);
       ctx.globalAlpha = alpha;
@@ -3355,17 +3608,21 @@ function draw() {
   /* 冲击波光环 */
   for (let i = rings.length - 1; i >= 0; i--) {
     const rp = rings[i];
-    rp.t += 1 / 60;
+    rp.t += dtSpin;
     const p = rp.t / .9;
     if (p >= 1) { rings.splice(i, 1); continue; }
+    if (!reducedMotion.matches) {
+      drawSignalRing(rp, p);
+      continue;
+    }
     ctx.globalAlpha = (1 - p) * .55;
-    ctx.strokeStyle = '#8fe8ff';
+    ctx.strokeStyle = currentTheme.projection[0];
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.arc(rp.x, rp.y, rp.r * p * 1.1 + 6, 0, tau);
     ctx.stroke();
     ctx.globalAlpha = (1 - p) * .24;
-    ctx.strokeStyle = '#ffd27a';
+    ctx.strokeStyle = currentTheme.projection[1];
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.arc(rp.x, rp.y, rp.r * p * 1.1 + 16, 0, tau);
@@ -3387,6 +3644,30 @@ function draw() {
 
   ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = 1;
+}
+
+function drawSignalRing(ring, progress) {
+  const [accent, highlight] = currentTheme.projection;
+  const radius = 8 + ring.r * easeOutCubic(progress);
+  const fade = Math.pow(1 - progress, 1.55);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 3; i++) {
+    ctx.globalAlpha = fade * (.68 - i * .15);
+    ctx.strokeStyle = i === 1 ? highlight : accent;
+    ctx.lineWidth = i === 0 ? 1.75 : .9;
+    const r = radius * (1 - i * .18);
+    const offset = progress * (i === 1 ? -1 : 1) + i;
+    ctx.beginPath();
+    for (let spoke = 0; spoke < 4; spoke++) {
+      const a = offset + spoke * Math.PI / 2;
+      ctx.moveTo(ring.x + Math.cos(a) * r, ring.y + Math.sin(a) * r);
+      ctx.arc(ring.x, ring.y, r, a, a + (i === 0 ? 1.30 : .68));
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 
 /* 精雕六瓣晶雪花与彩球挂饰 */
@@ -3486,6 +3767,7 @@ function currentRot() { return rotAngle + spin; }
 
 /* ================= 点击星爆 ================= */
 let sparks = [];
+let lastSignalAt = -Infinity;
 function burst(x, y) {
   const R = Math.max(160, scale * .50);
   const R2 = R * R;
@@ -3518,6 +3800,7 @@ function burst(x, y) {
     }
   }
   rings.push({ x, y, t: 0, r: R });
+  lastSignalAt = time;
   starFlash = 1;
   const palette = [sprWhite, sprIce, sprCyan, sprGold, sprWarm];
   for (let i = 0; i < 88; i++) {
@@ -3563,6 +3846,9 @@ function replayIntro() {
   introDone = false;
   introStarShot = false;
   starFlash = 0;
+  lastSignalAt = -Infinity;
+  rings.length = 0;
+  sparks.length = 0;
   spin = 0;
   rotAngle = 0;
   rotLastTime = time;
@@ -3681,13 +3967,14 @@ canvas.addEventListener('pointerdown', (e) => {
 
 addEventListener('keydown', (e) => {
   if (VIEWONLY) return;
-  if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]')) return;
   if (e.code === 'Escape' && document.body.classList.contains('bare-mode')) {
     document.body.classList.remove('bare-mode');
     return;
   }
   if (e.code === 'KeyR') { replayIntro(); return; }
   if (e.code === 'Space') {
+    if (e.target instanceof Element && e.target.closest('button,a[href]')) return;
     e.preventDefault();
     if (introAge() < INTRO_END) {
       introStart = time - (INTRO_END + .35); introStarShot = true; starFlash = 1; finishIntro();
@@ -3727,6 +4014,8 @@ if (bareReplayBtn) {
 codeBtn.addEventListener('click', () => {
   codeRainOn = !codeRainOn;
   codeBtn.textContent = '代码雨：' + (codeRainOn ? '开' : '关');
+  codeBtn.setAttribute('aria-pressed', String(codeRainOn));
+  document.body.classList.toggle('show-code', codeRainOn);
 });
 if (cleanUiBtn) {
   cleanUiBtn.addEventListener('click', () => {
@@ -4104,22 +4393,21 @@ function syncToggleControls() {
 }
 function applyCyberPreset() {
   applyTheme('cyber', true);
-  bgStyle = 'navy';
+  bgStyle = 'theme';
   treeShape = 'classic';
-  treeTone = 'ice';
+  treeTone = 'theme';
   ornamentStyle = 'warm';
   topperStyle = 'star5';
-  ribbonTurns = 5.2;
+  ribbonTurns = 8.2;
   ornamentFactor = 1.0;
   lightLevel = 1;
   treeLightFactor = 1;
   densityFactor = 1;
   heightFactor = 1;
-  auroraStrength = 0;
+  auroraStrength = .58;
   snowOn = true; giftsOn = true; giftOpen = true; photosOn = true; autoRotate = true;
   setAllGiftsOpen(true);
-  codeRainOn = false;
-  if (codeBtn) codeBtn.textContent = '代码雨：关';
+  if (codeRainOn) codeBtn.click();
   applyTreeTone();
   updateCodeTurns();
   syncToggleControls();
@@ -4153,7 +4441,7 @@ function applyRandomTree() {
   showToast('已生成随机圣诞树造型');
 }
 function resetTreeDefaults() {
-  applyTheme('aurora', true);
+  applyTheme(DEFAULT_THEME, true);
   bgStyle = 'theme'; treeShape = 'classic'; treeTone = 'theme';
   ornamentStyle = 'warm'; topperStyle = 'star5';
   ribbonTurns = 8.2; ornamentFactor = 1;
@@ -4735,19 +5023,20 @@ function exportCurrentPNG() {
   const ratio = out.width / Math.max(1, W);
   g.save();
   g.scale(ratio, ratio);
-  /* 叠印左上角 Merry Christmas */
-  const tRect = titleEl.getBoundingClientRect();
-  const h1 = titleEl.querySelector('h1');
-  if (h1) {
-    const cs = getComputedStyle(h1);
-    g.font = cs.font;
+  /* 按屏幕上的字体和行位置合成标题。 */
+  for (const line of titleEl.querySelectorAll('h1 span')) {
+    const rect = line.getBoundingClientRect();
+    const cs = getComputedStyle(line);
+    g.font = cs.fontStyle + ' ' + cs.fontSize + ' ' + cs.fontFamily;
     g.fillStyle = cs.color;
-    g.shadowColor = 'rgba(79,195,255,.55)';
-    g.shadowBlur = 18;
+    g.shadowColor = 'rgba(0,0,0,.65)';
+    g.shadowBlur = 12;
     g.textAlign = 'left';
-    g.textBaseline = 'top';
-    g.fillText(h1.textContent || 'Merry Christmas', tRect.left, tRect.top);
+    g.textBaseline = 'middle';
+    g.letterSpacing = cs.letterSpacing;
+    g.fillText(line.textContent, rect.left, rect.top + rect.height / 2);
   }
+  g.letterSpacing = '0px';
   /* 叠印正下方祝福语 */
   const cnEl = greetEl.querySelector('.cn');
   const enEl = greetEl.querySelector('.en');
@@ -5832,12 +6121,9 @@ function initGiftGate() {
 
 /* ================= 启动初始化 ================= */
 window.addEventListener('load', () => {
-  const label = N.toLocaleString('zh-CN');
   hint.textContent = matchMedia('(hover: none)').matches
-    ? '拖动拨动 ' + label + ' 颗粒子 · 轻点炸开'
-    : W >= 900
-      ? '移动鼠标拨动 ' + label + ' 颗粒子 · 单击炸开 · 双击暂停 · 点礼盒开盖'
-      : '移动鼠标拨动 ' + label + ' 颗粒子 · 单击炸开';
+    ? '滑动拨动粒子 · 轻点引爆星尘'
+    : '移动鼠标环视 · 单击引爆星尘 · 双击暂停';
 });
 
 if (SHARE) {
@@ -5888,7 +6174,7 @@ updateGiftCountdown();
 
 const urlTheme = searchParams.get('theme');
 const shareTheme = SHARE && typeof SHARE.theme === 'string' ? SHARE.theme : '';
-const pickTheme = [urlTheme, shareTheme, prefTheme].find(t => t && Object.prototype.hasOwnProperty.call(THEMES, t)) || 'aurora';
+const pickTheme = [urlTheme, shareTheme, prefTheme].find(t => t && Object.prototype.hasOwnProperty.call(THEMES, t)) || DEFAULT_THEME;
 applyTheme(pickTheme, true);
 applyTextPositions();
 syncStudioControls();
@@ -5923,7 +6209,14 @@ if (!isNaN(atParam)) {
   if (atParam > 5.0) codeColEl.classList.add('reveal'); else codeColEl.classList.remove('reveal');
   if (atParam > GREET_REVEAL) greetEl.classList.add('reveal'); else greetEl.classList.remove('reveal');
 }
-if (stillMode) {
+const startPaused = reducedMotion.matches && !VIEWONLY && !posterMode && !stillMode && Number.isNaN(atParam);
+if (startPaused) {
+  introStart = -12;
+  introStarShot = true;
+  finishIntro();
+  toggleBtn.textContent = '播放动画';
+}
+if (stillMode || startPaused) {
   draw();
 } else {
   frame = requestAnimationFrame(animate);
